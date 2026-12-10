@@ -2,6 +2,10 @@
 
 [返回首页](README.md) · [发布版本](https://github.com/1972124398/astrbot_plugin_wechat_sticker_receiver/releases)
 
+## 0.3.1
+
+- 从已配置的 WeChat Native 机器人中选择账号和平台，私聊名单可按昵称选人。
+
 ## 0.3.0
 
 - 支持私聊引用普通原生表情与分享表情，在原消息中补充图片并保留引用文字。

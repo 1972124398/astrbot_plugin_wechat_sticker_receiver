@@ -84,6 +84,26 @@ class WeChatStickerReceiver(Star):
         self.tasks = ()
         self.queue = asyncio.Queue(maxsize=QUEUE_SIZE)
         self.seen = deque(maxlen=512)
+        self.configure_robot_choices()
+
+    def configure_robot_choices(self):
+        schema = getattr(self.config, "schema", None)
+        if not schema:
+            return
+        accounts = {"": "请选择账号"}
+        robots = {"": "请选择机器人"}
+        for platform in self.context.platform_manager.platforms_config:
+            if platform.get("type") != "wechat_native" or not platform.get("enable"):
+                continue
+            account = platform.get("account_id")
+            instance = platform.get("id")
+            if account and instance:
+                robots[instance] = f"{instance}（{account}）"
+                accounts[account] = account
+        for field, choices in (("account_id", accounts), ("platform_id", robots)):
+            if (saved := self.config.get(field)) and saved not in choices:
+                choices[saved] = f"{saved}（当前未匹配）"
+            schema[field].update(options=list(choices), labels=list(choices.values()))
 
     async def initialize(self):
         self.account = self.config.get("account_id", "").strip()

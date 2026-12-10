@@ -47,7 +47,7 @@
 
 1. 在 AstrBot 插件管理中使用下方仓库地址安装，或下载 ZIP 后从文件安装。
 2. 打开 **插件 → 微信原生表情转图片 → 配置**。
-3. 填写账号、平台实例、令牌文件和私聊允许名单。
+3. 选择 Native 微信账号、AstrBot 微信机器人和私聊用户，再填写令牌文件路径。
 4. 保存并单独重载插件，在允许的私聊中发送一张表情。
 
 ```text
@@ -61,13 +61,13 @@ https://github.com/1972124398/astrbot_plugin_wechat_sticker_receiver
 | 字段 | 填写内容 |
 | --- | --- |
 | `native_origin` | 本机 Native 地址，默认 `http://127.0.0.1:6174` |
-| `account_id` | Native 登录账号 ID，可通过 `wx accounts list` 查询 |
-| `platform_id` | AstrBot 中的 WeChat Native 平台实例 ID |
+| `account_id` | 已配置在 WeChat Native 机器人里的账号 |
+| `platform_id` | 使用该账号的 AstrBot WeChat Native 机器人 |
 | `token_file` | 专用 Native 令牌文件的绝对路径 |
-| `private_peers` | 允许处理表情的私聊联系人微信 ID 列表 |
+| `private_peers` | 允许处理表情的私聊用户，可按昵称搜索已记录的用户 |
 | `wait_ms` | 读取和转换超时，默认 `4500` 毫秒 |
 
-账号 ID、平台实例 ID 和联系人微信 ID 分别对应三个配置位置。允许名单默认为空，填齐配置后才会处理表情。
+请选用同一账号对应的微信机器人。私聊名单默认为空，选择用户后才会处理该私聊的表情。
 
 <details>
 <summary><strong>查看配置示例</strong></summary>
